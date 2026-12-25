@@ -1,269 +1,518 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA" data-type="software">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HireMe — Get hired today.</title>
-<meta name="description" content="HireMe brings live job openings from across the web into one search. Join the waitlist and be first in when we launch.">
+<title>HireMe — Find the job. Tailor the resume. Walk in ready.</title>
+<meta name="description" content="HireMe brings job search, resume tailoring, applications, and interview preparation into one journey. Join the waitlist for launch access.">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#123524">
+<link rel="canonical" href="https://hiremetoday.ca/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HireMe">
+<meta property="og:title" content="HireMe — Find the job. Tailor the resume. Walk in ready.">
+<meta property="og:description" content="One application file from job found to interview ready: fit check, tailored resume, application record, and Interview Copilot preparation.">
+<meta property="og:url" content="https://hiremetoday.ca/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HireMe — Get hired today.">
+<meta name="twitter:description" content="Job search, resume tailoring, applications, and interview preparation in one journey. Join the waitlist.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect x='56' y='56' width='400' height='400' rx='112' fill='%230A0A0A'/%3E%3Cg fill='%23FFFFFF'%3E%3Crect x='172' y='168' width='44' height='176'/%3E%3Crect x='296' y='128' width='44' height='216'/%3E%3Crect x='172' y='234' width='168' height='40'/%3E%3Cpath d='M296 128 L340 128 L318 82 Z'/%3E%3C/g%3E%3C/svg%3E">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-         background: #FAFAFA; color: #171717; -webkit-font-smoothing: antialiased; }
-  a { text-decoration: none; color: inherit; }
-  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 20px; }
-  @media (min-width: 640px) { .wrap { padding: 0 32px; } }
+:root{
+  --paper:#EDF1EA; --ink:#101410; --deep:#123524; --lime:#C9F24E;
+  --muted:#4E5A51; --line:#D8DCD2; --white:#FFFFFF;
+  --radius:18px; --wrap:1180px;
+  --font:"Avenir Next","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;font-family:var(--font);background:var(--paper);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img,svg{display:block}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 20px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-60px;z-index:50;background:var(--ink);color:var(--white);padding:10px 16px;border-radius:999px;font-weight:700}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px;border-radius:6px}
+.dark :focus-visible,.cta-band :focus-visible{outline-color:var(--lime)}
 
-  header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(229,229,229,.7);
-           background: rgba(250,250,250,.85); backdrop-filter: blur(8px); }
-  .header-inner { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; padding-bottom: 16px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
-  nav { display: none; gap: 32px; font-size: 14px; font-weight: 500; color: #525252; }
-  nav a:hover { color: #171717; }
-  @media (min-width: 640px) { nav { display: flex; } }
-  .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 999px; background: #171717;
-         color: #fff; padding: 8px 16px; font-size: 14px; font-weight: 600; transition: background .15s; }
-  .btn:hover { background: #404040; }
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(237,241,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{display:flex;align-items:center;gap:18px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:21px;letter-spacing:-.02em;margin-right:auto}
+.brand small{display:block;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+nav.main{display:none;gap:26px;font-size:15px;font-weight:600}
+nav.main a{text-decoration:none;color:var(--muted);padding:10px 2px}
+nav.main a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+@media(min-width:920px){nav.main{display:flex}}
+@media(max-width:560px){.brand{font-size:19px;gap:8px}.brand small{display:none}.brand svg{width:34px;height:34px}header .btn.small{padding:9px 13px;font-size:14px;white-space:nowrap}.hero-actions .btn{flex:1 1 160px}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--white);font:inherit;font-weight:750;text-decoration:none;cursor:pointer;transition:transform .15s ease,background .15s ease}
+.btn:hover{background:var(--deep);transform:translateY(-1px)}
+.btn:active{transform:translateY(0)}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.btn.lime:hover{background:var(--white)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--white)}
+.btn.small{min-height:44px;padding:9px 18px;font-size:15px}
 
-  .hero { background-image: radial-gradient(circle, #d4d4d4 1px, transparent 1px); background-size: 28px 28px; }
-  .hero-inner { padding-top: 64px; padding-bottom: 80px; }
-  @media (min-width: 640px) { .hero-inner { padding-top: 96px; padding-bottom: 112px; } }
-  .pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #d4d4d4; background: #fff;
-          border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 600;
-          text-transform: uppercase; letter-spacing: 0.12em; color: #525252; }
-  .pill .dot { width: 8px; height: 8px; border-radius: 999px; background: #171717; }
-  h1 { margin-top: 28px; font-size: 48px; font-weight: 700; line-height: 1.02; letter-spacing: -0.03em; }
-  @media (min-width: 640px) { h1 { font-size: 72px; } }
-  .lede { margin-top: 24px; max-width: 672px; font-size: 18px; line-height: 1.65; color: #525252; }
-  @media (min-width: 640px) { .lede { font-size: 20px; } }
+/* hero */
+.hero{border-bottom:1px solid var(--line);background:
+  linear-gradient(90deg,transparent 0,transparent calc(100% - 1px),var(--line) calc(100% - 1px)) 0 0/25% 100% repeat-x,var(--paper)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;min-width:0;padding-top:52px;padding-bottom:56px}
+@media(min-width:980px){.hero-in{grid-template-columns:minmax(0,1.02fr) minmax(420px,.98fr);align-items:center;padding-top:76px;padding-bottom:84px}}
+.launch-line{margin:0;font-size:15px;color:var(--muted)} .launch-line strong{color:var(--deep)}
+h1{margin:22px 0 0;font-size:clamp(42px,7vw,76px);line-height:.98;letter-spacing:-.035em;font-weight:850}
+h1 .hl{background:linear-gradient(transparent 62%,var(--lime) 62%)}
+.lede{margin:22px 0 0;font-size:clamp(17px,2vw,20px);line-height:1.6;color:var(--muted);max-width:620px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-note{margin:16px 0 0;font-size:14px;color:var(--muted)}
+.search{margin-top:34px;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.search label{font-size:13px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--deep)}
+.search-row{display:grid;gap:10px;min-width:0;margin-top:10px}
+@media(min-width:640px){.search-row{grid-template-columns:1.4fr 1fr auto}}
+.search input{min-height:52px;width:100%;min-width:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;background:var(--paper);color:var(--ink)}
+.search input:focus{border-color:var(--deep);outline:3px solid rgba(18,53,36,.18);outline-offset:1px}
+.search-msg{margin:10px 2px 0;font-size:14px;color:var(--muted);min-height:22px}
 
-  #waitlist { margin-top: 36px; max-width: 576px; scroll-margin-top: 112px; }
-  .form-row { display: flex; flex-direction: column; gap: 12px; }
-  @media (min-width: 640px) { .form-row { flex-direction: row; } }
-  input[type="email"] { flex: 1; width: 100%; border-radius: 999px; border: 1px solid #d4d4d4; background: #fff;
-    padding: 14px 20px; font-size: 16px; color: #171717; outline: none; }
-  input[type="email"]::placeholder { color: #a3a3a3; }
-  input[type="email"]:focus { border-color: #171717; box-shadow: 0 0 0 4px rgba(23,23,23,.08); }
-  button[type="submit"] { display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-    border: none; cursor: pointer; border-radius: 999px; background: #171717; color: #fff;
-    padding: 14px 24px; font-size: 16px; font-weight: 600; transition: background .15s; }
-  button[type="submit"]:hover { background: #404040; }
-  button[type="submit"]:disabled { opacity: .6; cursor: not-allowed; }
-  .form-note { margin-top: 14px; font-size: 14px; color: #737373; }
-  .form-error { margin-top: 12px; font-size: 14px; font-weight: 500; color: #dc2626; display: none; }
-  .form-success { display: none; align-items: center; gap: 12px; border-radius: 16px; background: #171717;
-    color: #fff; padding: 16px 20px; font-size: 16px; font-weight: 500; }
+/* application file */
+.file{min-width:0;background:var(--deep);color:var(--white);border-radius:26px;padding:22px;box-shadow:0 24px 60px rgba(16,20,16,.18)}
+@media(min-width:720px){.file{padding:28px}}
+.file-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:18px}
+.file h2{margin:8px 0 0;font-size:clamp(24px,3vw,34px);line-height:1.08;letter-spacing:-.025em}
+.file-sub{margin:8px 0 0;color:#DCE8DE;font-size:15px}
+.example-tag{flex:none;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 11px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.route{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:20px 0 0;padding:0;list-style:none}
+.route button{width:100%;min-height:58px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#DCE8DE;border-radius:13px;padding:8px 4px;font:inherit;font-size:12px;font-weight:750;cursor:pointer}
+.route button b{display:block;font-family:var(--mono);font-size:11px;color:var(--lime);margin-bottom:3px}
+.route button[aria-selected="true"]{background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.route button[aria-selected="true"] b{color:var(--deep)}
+.file-panel{margin-top:18px;background:var(--white);color:var(--ink);border-radius:18px;padding:20px;min-height:238px}
+.file-panel h3{margin:0;font-size:20px;letter-spacing:-.015em}
+.file-panel p{margin:9px 0 0;color:var(--muted)}
+.checks{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.checks li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.checks .mark{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--lime);font-size:13px;font-weight:900;margin-top:1px}
+.checks .mark.gap{background:var(--paper);color:var(--deep);border:1px solid var(--line)}
+.file-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:18px;font-family:var(--mono);font-size:12px;color:#DCE8DE}
+.file-foot strong{color:var(--lime)}
 
-  section.block { border-top: 1px solid #e5e5e5; scroll-margin-top: 96px; }
-  section.block.white { background: #fff; }
-  .block-inner { padding-top: 64px; padding-bottom: 64px; }
-  @media (min-width: 640px) { .block-inner { padding-top: 96px; padding-bottom: 96px; } }
-  h2 { font-size: 30px; font-weight: 700; letter-spacing: -0.02em; }
-  @media (min-width: 640px) { h2 { font-size: 36px; } }
-  .grid { margin-top: 40px; display: grid; gap: 20px; }
-  @media (min-width: 768px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-  .card { border: 1px solid #e5e5e5; border-radius: 24px; background: #fff; padding: 28px; }
-  .card h3, .step h3 { margin-top: 20px; font-size: 18px; font-weight: 600; }
-  .card p, .step p { margin-top: 8px; line-height: 1.65; color: #525252; }
-  .step .num { font-size: 14px; font-weight: 700; letter-spacing: 0.12em; color: #a3a3a3; }
-  .step h3 { margin-top: 12px; }
-  .grid.steps { gap: 40px; }
-
-  .faqs { margin-top: 40px; max-width: 768px; }
-  .faq { padding: 24px 0; border-bottom: 1px solid #e5e5e5; }
-  .faq:first-child { padding-top: 0; }
-  .faq:last-child { border-bottom: none; }
-  .faq h3 { font-size: 18px; font-weight: 600; }
-  .faq p { margin-top: 8px; line-height: 1.65; color: #525252; }
-
-  .cta { background: #171717; color: #fff; }
-  .cta-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 24px;
-               padding-top: 64px; padding-bottom: 64px; }
-  @media (min-width: 768px) { .cta-inner { flex-direction: row; align-items: center; justify-content: space-between; } }
-  .cta p { margin-top: 12px; max-width: 576px; font-size: 18px; color: #d4d4d4; }
-  .btn-light { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; background: #fff;
-    color: #171717; padding: 14px 24px; font-size: 16px; font-weight: 600; flex-shrink: 0; transition: background .15s; }
-  .btn-light:hover { background: #e5e5e5; }
-
-  footer { border-top: 1px solid #e5e5e5; }
-  .footer-inner { display: flex; flex-direction: column; gap: 16px; padding-top: 40px; padding-bottom: 40px;
-                  font-size: 14px; color: #737373; }
-  @media (min-width: 640px) { .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; } }
-  .footer-brand { display: flex; align-items: center; gap: 10px; }
-  .footer-brand .name { font-weight: 600; color: #171717; }
-  footer a.mail { font-weight: 500; color: #525252; }
-  footer a.mail:hover { color: #171717; }
-  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* sections */
+section.block{padding:68px 0;border-bottom:1px solid var(--line);scroll-margin-top:84px}
+@media(min-width:920px){section.block{padding:92px 0}}
+section.white{background:var(--white)}
+.sec-head{max-width:760px}
+h2.sec{margin:12px 0 0;font-size:clamp(32px,4.6vw,52px);line-height:1.04;letter-spacing:-.032em}
+.sec-lede{margin:16px 0 0;font-size:18px;color:var(--muted);line-height:1.65}
+.journey{display:grid;gap:0;margin-top:44px;border-top:1px solid var(--line)}
+@media(min-width:920px){.journey{grid-template-columns:repeat(5,1fr);border-top:0}}
+.step{padding:24px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:52px 1fr;gap:16px}
+@media(min-width:920px){.step{display:block;padding:24px 20px 4px 0;border-bottom:0;border-top:3px solid var(--line)} .step:first-child{border-top-color:var(--deep)}}
+.step .n{font-family:var(--mono);font-weight:800;color:var(--deep);font-size:14px}
+.step h3{margin:0;font-size:19px}
+@media(min-width:920px){.step h3{margin-top:14px}}
+.step p{margin:8px 0 0;color:var(--muted);font-size:15px}
+.split{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;align-items:center}
+@media(min-width:980px){.split{grid-template-columns:1fr 1fr;gap:56px}}
+.before-after{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media(min-width:640px){.before-after{grid-template-columns:1fr 1fr}}
+.resume-card{border:1px solid var(--line);border-radius:var(--radius);padding:22px;background:var(--paper)}
+.resume-card.after{background:var(--deep);color:var(--white);border-color:var(--deep)}
+.resume-card h3{margin:0;font-size:16px}
+.resume-card .tag{font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.resume-card.after .tag{color:var(--lime)}
+.resume-card ul{margin:16px 0 0;padding-left:19px;color:var(--muted)}
+.resume-card.after ul{color:#E4EEE5}
+.resume-card li{margin:8px 0}
+.tick-list{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:13px}
+.tick-list li{display:flex;gap:11px}
+.tick-list .mark{flex:none;width:24px;height:24px;border-radius:50%;background:var(--lime);display:grid;place-items:center;font-weight:900;font-size:13px;margin-top:1px}
+.copilot{background:var(--ink);color:var(--white);border-radius:26px;padding:24px}
+@media(min-width:720px){.copilot{padding:32px}}
+.copilot .q{font-family:var(--mono);font-size:13px;color:var(--lime);letter-spacing:.08em;text-transform:uppercase}
+.copilot blockquote{margin:14px 0 0;font-size:clamp(21px,3vw,29px);line-height:1.3;font-weight:750;letter-spacing:-.02em}
+.answer{margin-top:20px;border-top:1px solid rgba(255,255,255,.22);padding-top:18px;color:#E7EDE8}
+.answer strong{color:var(--lime)}
+.points{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.points span{border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.plans{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:42px}
+@media(min-width:920px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{border:1px solid var(--line);border-radius:22px;padding:26px;background:var(--white);display:flex;flex-direction:column}
+.plan.featured{background:var(--deep);color:var(--white);border-color:var(--deep)}
+.plan .tag{font-family:var(--mono);font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--deep);font-weight:800}
+.plan.featured .tag{color:var(--lime)}
+.plan h3{margin:12px 0 0;font-size:25px}
+.plan p{color:var(--muted);margin:10px 0 0}
+.plan.featured p{color:#DCE8DE}
+.plan ul{margin:18px 0 24px;padding-left:19px;color:var(--muted)}
+.plan.featured ul{color:#E4EEE5}
+.plan li{margin:8px 0}
+.plan .btn{margin-top:auto;align-self:flex-start}
+.trust{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px}
+@media(min-width:920px){.trust{grid-template-columns:repeat(3,1fr)}}
+.trust article{border-top:3px solid var(--deep);padding-top:20px}
+.trust h3{margin:0;font-size:19px}
+.trust p{margin:9px 0 0;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+details:first-of-type{border-top:1px solid var(--line);margin-top:38px}
+summary{cursor:pointer;font-weight:800;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--deep)}
+details[open ] summary::after{content:"−"}
+details p{margin:12px 0 0;color:var(--muted);max-width:820px}
+.cta-band{background:var(--deep);color:var(--white);padding:72px 0}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+@media(min-width:980px){.cta-grid{grid-template-columns:1fr 1fr;align-items:center}}
+.cta-band h2{margin:0;font-size:clamp(34px,5vw,56px);line-height:1.02;letter-spacing:-.032em}
+.cta-band .lede2{margin:16px 0 0;color:#DCE8DE;font-size:18px}
+.waitlist{background:var(--white);color:var(--ink);border-radius:22px;padding:24px}
+.waitlist label{font-weight:800}
+.waitlist .row{display:grid;gap:10px;margin-top:12px}
+@media(min-width:640px){.waitlist .row{grid-template-columns:1fr auto}}
+.waitlist input{min-height:54px;width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;padding:12px 15px;font:inherit;font-size:16px;background:var(--paper)}
+.waitlist input[aria-invalid="true"]{border-color:#B42318;outline:3px solid rgba(180,35,24,.16)}
+.form-note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+.form-error{display:none;margin:12px 0 0;color:#B42318;font-weight:700;font-size:15px}
+.form-success{display:none;margin-top:14px;border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:15px 16px;font-weight:700}
+footer{padding:42px 0 48px}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:920px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+footer h3{margin:0 0 12px;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer a{color:var(--muted);text-decoration:none}
+footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.footer-bottom{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;color:var(--muted);font-size:14px}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to main content</a>
 <header>
-  <div class="wrap header-inner">
-    <a href="#top" class="brand" aria-label="HireMe home">
-      <svg viewBox="0 0 512 512" width="36" height="36" role="img" aria-label="HireMe logo"><rect x="56" y="56" width="400" height="400" rx="112" fill="#0A0A0A"/><g fill="#FFFFFF"><rect x="172" y="168" width="44" height="176"/><rect x="296" y="128" width="44" height="216"/><rect x="172" y="234" width="168" height="40"/><path d="M296 128 L340 128 L318 82 Z"/></g></svg>
-      <span>HireMe</span>
+  <div class="wrap header-in">
+    <a class="brand" href="#top" aria-label="HireMe home">
+      <svg viewBox="0 0 512 512" width="40" height="40" role="img" aria-label="HireMe logo"><rect x="56" y="56" width="400" height="400" rx="112" fill="#0A0A0A"/><g fill="#FFFFFF"><rect x="172" y="168" width="44" height="176"/><rect x="296" y="128" width="44" height="216"/><rect x="172" y="234" width="168" height="40"/><path d="M296 128 L340 128 L318 82 Z"/></g></svg>
+      <span>HireMe<small>Get hired today</small></span>
     </a>
-    <nav>
-      <a href="#features">What we are building</a>
+    <nav class="main" aria-label="Main navigation">
       <a href="#how">How it works</a>
+      <a href="#tailoring">Resume tailoring</a>
+      <a href="#copilot">Interview Copilot</a>
+      <a href="#plans">Plans</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a href="#waitlist" class="btn">Join the waitlist
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-    </a>
+    <a class="btn small" href="#waitlist">Join the waitlist</a>
   </div>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <div class="wrap hero-inner">
-      <span class="pill"><span class="dot"></span>Launching soon</span>
-      <h1>Get hired today.</h1>
-      <p class="lede">HireMe brings live job openings from across the web into one search, so you spend your time applying, not hunting. Join the waitlist and be first in when we open.</p>
-      <div id="waitlist">
-        <form id="waitlist-form" novalidate>
-          <div class="form-row">
-            <label for="waitlist-email" class="sr-only">Email address</label>
-            <input id="waitlist-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
-            <button type="submit" id="waitlist-button">
-              <span id="waitlist-button-text">Join the waitlist</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
-          </div>
-          <p class="form-error" id="waitlist-error" role="alert"></p>
-        </form>
-        <div class="form-success" id="waitlist-success" role="status" aria-live="polite">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-          <p id="waitlist-success-text"></p>
+<main id="main">
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap hero-in">
+    <div>
+      <p class="launch-line"><strong>Launching soon.</strong> Waitlist open.</p>
+      <h1 id="hero-title">Find the job. Tailor the resume. <span class="hl">Walk in ready.</span></h1>
+      <p class="lede">HireMe keeps one application file with you from search to interview. Your stored resume is checked against the job, tailored for your approval, submitted with the application, then loaded into Interview Copilot when the interview comes.</p>
+      <div class="hero-actions">
+        <a class="btn lime" href="#waitlist">Join the waitlist</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="hero-note">Basic job search will be free. Premium tailoring and interview tools are in development.</p>
+
+      <form class="search" id="search-form" aria-describedby="search-message">
+        <label for="search-role">Start with a job search</label>
+        <div class="search-row">
+          <input id="search-role" name="role" type="search" autocomplete="off" placeholder="Job title or keyword">
+          <input id="search-place" name="place" type="text" autocomplete="address-level2" placeholder="City or remote">
+          <button class="btn" type="submit">Search jobs</button>
         </div>
-        <p class="form-note">Free to join. One email when we launch, no spam.</p>
-      </div>
+        <p class="search-msg" id="search-message" role="status" aria-live="polite">Live job search opens with launch access. Join the waitlist below.</p>
+      </form>
     </div>
-  </section>
 
-  <section id="features" class="block">
-    <div class="wrap block-inner">
-      <h2>What we are building</h2>
-      <div class="grid">
-        <article class="card">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></svg>
-          <h3>One search, every board</h3>
-          <p>Openings gathered from employers across the web into a single search, so you stop checking five sites every morning.</p>
-        </article>
-        <article class="card">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-          <h3>Fresh, not stale</h3>
-          <p>Listings are collected continuously, so you apply while roles are actually open, not weeks after they closed.</p>
-        </article>
-        <article class="card">
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#171717" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-          <h3>Built for job seekers</h3>
-          <p>No recruiter spam and no selling your data. HireMe exists to get you hired, full stop.</p>
-        </article>
+    <div class="file" aria-labelledby="file-title">
+      <div class="file-top">
+        <div>
+          <h2 id="file-title">Project Coordinator</h2>
+          <p class="file-sub">Example role · Toronto, ON · Hybrid</p>
+        </div>
+        <span class="example-tag">Example</span>
       </div>
+      <ol class="route" role="tablist" aria-label="Application journey stages">
+        <li><button type="button" role="tab" aria-selected="true" data-stage="0"><b>01</b>Find</button></li>
+        <li><button type="button" role="tab" aria-selected="false" data-stage="1"><b>02</b>Fit</button></li>
+        <li><button type="button" role="tab" aria-selected="false" data-stage="2"><b>03</b>Tailor</button></li>
+        <li><button type="button" role="tab" aria-selected="false" data-stage="3"><b>04</b>Apply</button></li>
+        <li><button type="button" role="tab" aria-selected="false" data-stage="4"><b>05</b>Interview</button></li>
+      </ol>
+      <div class="file-panel" id="file-panel" role="tabpanel" aria-live="polite"></div>
+      <div class="file-foot"><span>MASTER RESUME <strong>UNCHANGED</strong></span><span id="file-state">STAGE 1 OF 5</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="how" class="block white">
-    <div class="wrap block-inner">
-      <h2>How it works</h2>
-      <div class="grid steps">
-        <div class="step"><span class="num">01</span><h3>Join the waitlist</h3>
-          <p>Leave your email and you will be first through the door when we open.</p></div>
-        <div class="step"><span class="num">02</span><h3>Search once</h3>
-          <p>One search across live openings from across the web, filtered to what fits you.</p></div>
-        <div class="step"><span class="num">03</span><h3>Apply with confidence</h3>
-          <p>Go straight to the employer posting while the role is fresh and still open.</p></div>
-      </div>
+<section class="block" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head">
+      
+      <h2 class="sec" id="how-title">No pasting the same resume and job description again.</h2>
+      <p class="sec-lede">For jobs on HireMe, the platform already has both sides. You review the decisions. HireMe carries the file.</p>
     </div>
-  </section>
+    <div class="journey">
+      <article class="step"><span class="n">01</span><div><h3>Find the job</h3><p>Search live openings in one place and save the roles worth pursuing.</p></div></article>
+      <article class="step"><span class="n">02</span><div><h3>Check the fit</h3><p>Your stored profile is compared with the job description automatically.</p></div></article>
+      <article class="step"><span class="n">03</span><div><h3>Tailor the resume</h3><p>Approve a job-specific copy. Your master resume stays untouched.</p></div></article>
+      <article class="step"><span class="n">04</span><div><h3>Apply with a record</h3><p>The submitted resume version and job snapshot stay attached to the application.</p></div></article>
+      <article class="step"><span class="n">05</span><div><h3>Prepare to interview</h3><p>Interview Copilot loads the same job and submitted resume. Nothing is re-entered.</p></div></article>
+    </div>
+  </div>
+</section>
 
-  <section id="faq" class="block">
-    <div class="wrap block-inner">
-      <h2>Questions</h2>
-      <div class="faqs">
-        <div class="faq"><h3>When does HireMe launch?</h3>
-          <p>Soon. We are putting the finishing touches on the product now, and waitlist members get access first, before the public launch.</p></div>
-        <div class="faq"><h3>What will it cost?</h3>
-          <p>Joining the waitlist is free, and we will share full pricing details before launch. No card required to hold your spot.</p></div>
-        <div class="faq"><h3>What happens to my email?</h3>
-          <p>We use it for one thing: telling you when HireMe opens. No spam, no selling your address, and you can opt out any time.</p></div>
-      </div>
+<section class="block white" id="tailoring" aria-labelledby="tailoring-title">
+  <div class="wrap split">
+    <div>
+      
+      <h2 class="sec" id="tailoring-title">Your experience, aimed at the job in front of you.</h2>
+      <p class="sec-lede">Coming soon: HireMe will reorder and rewrite supported experience in the language of the job description, then show every change before you apply.</p>
+      <ul class="tick-list">
+        <li><span class="mark" aria-hidden="true">✓</span><span><strong>Strong matches first.</strong> Relevant work moves up instead of hiding below unrelated history.</span></li>
+        <li><span class="mark" aria-hidden="true">✓</span><span><strong>Gaps named plainly.</strong> Unsupported requirements stay gaps. HireMe does not invent tools, titles, dates, or metrics.</span></li>
+        <li><span class="mark" aria-hidden="true">✓</span><span><strong>You approve the version.</strong> Edit, reject, download, or apply with the tailored copy.</span></li>
+      </ul>
     </div>
-  </section>
+    <div class="before-after" aria-label="Example resume tailoring comparison">
+      <article class="resume-card">
+        <div class="tag">Master resume · Example</div>
+        <h3>Operations experience</h3>
+        <ul>
+          <li>Coordinated schedules and vendor follow-up</li>
+          <li>Prepared weekly status reports</li>
+          <li>Tracked issues through to closure</li>
+        </ul>
+      </article>
+      <article class="resume-card after">
+        <div class="tag">Tailored copy · Example</div>
+        <h3>Project coordination</h3>
+        <ul>
+          <li>Coordinated project schedules, owners, and deadlines</li>
+          <li>Reported risks, decisions, and next actions weekly</li>
+          <li>Closed tracked actions with documented follow-up</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
 
-  <section class="cta">
-    <div class="wrap cta-inner">
-      <div>
-        <h2>Your next job is already posted.</h2>
-        <p>Join the waitlist and be first to search HireMe when we launch.</p>
-      </div>
-      <a href="#waitlist" class="btn-light">Join the waitlist
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-      </a>
+<section class="block" id="copilot" aria-labelledby="copilot-title">
+  <div class="wrap split">
+    <div class="copilot dark" aria-label="Example Interview Copilot prompt">
+      <div class="q">Interview Copilot · Example prompt</div>
+      <blockquote>“Tell me about a time a project started to slip.”</blockquote>
+      <div class="answer"><strong>Best answer:</strong> Start with the schedule risk you spotted, the owners you brought together, the decision you documented, and the result. Connect it to this role’s need for clear status reporting.</div>
+      <div class="points" aria-label="Answer key points"><span>Risk spotted early</span><span>Owners aligned</span><span>Decision recorded</span><span>Result closed</span></div>
     </div>
-  </section>
+    <div>
+      
+      <h2 class="sec" id="copilot-title">The interview starts with the file you already built.</h2>
+      <p class="sec-lede">Coming soon: when an interview is scheduled, Copilot opens with the job description, submitted resume, fit map, gaps, and bridge answers already loaded.</p>
+      <ul class="tick-list">
+        <li><span class="mark" aria-hidden="true">✓</span><span><strong>Mock before the real call.</strong> Practise likely questions against the actual role.</span></li>
+        <li><span class="mark" aria-hidden="true">✓</span><span><strong>Silent live prompts.</strong> See the question, a speakable answer, and key points on your screen.</span></li>
+        <li><span class="mark" aria-hidden="true">✓</span><span><strong>Best answer, not resume-only.</strong> Strategy and role knowledge shape the response while personal facts stay truthful.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="block white" id="plans" aria-labelledby="plans-title">
+  <div class="wrap">
+    <div class="sec-head">
+      
+      <h2 class="sec" id="plans-title">Free to search. Pay when an interview is on the line.</h2>
+      <p class="sec-lede">Pricing will be announced before launch. HireMe is being built so basic job search stays accessible, while deeper tailoring and live interview support become premium.</p>
+    </div>
+    <div class="plans">
+      <article class="plan">
+        <div class="tag">Free</div><h3>Search</h3>
+        <p>Find and save jobs without paying to look.</p>
+        <ul><li>Job search and alerts</li><li>Saved jobs</li><li>Basic profile</li><li>Fit summary preview</li></ul>
+        <a class="btn ghost" href="#waitlist">Join the waitlist</a>
+      </article>
+      <article class="plan featured">
+        <div class="tag">Coming soon</div><h3>Interview Sprint</h3>
+        <p>Focused help for an active application and interview cycle.</p>
+        <ul><li>JD-tailored resume versions</li><li>Interview brief and mock practice</li><li>Live Copilot minutes</li><li>Follow-up drafts</li></ul>
+        <a class="btn lime" href="#waitlist">Get launch access</a>
+      </article>
+      <article class="plan">
+        <div class="tag">Coming soon</div><h3>Programs</h3>
+        <p>For coaches, colleges, newcomer services, and workforce programs.</p>
+        <ul><li>Candidate seats or credit bundles</li><li>Program-level support</li><li>Outcome tracking</li><li>White-label options later</li></ul>
+        <a class="btn ghost" href="mailto:team@hiremetoday.ca?subject=HireMe%20program%20enquiry">Email HireMe</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="trust" aria-labelledby="trust-title">
+  <div class="wrap">
+    <div class="sec-head">
+      
+      <h2 class="sec" id="trust-title">Your file works for you. It is not the product.</h2>
+    </div>
+    <div class="trust">
+      <article><h3>No selling your data</h3><p>HireMe is being built for job seekers, not recruiter spam. Employers should see only what you choose to submit.</p></article>
+      <article><h3>Approval before applying</h3><p>Tailored resumes and interview briefs are drafts until you approve them. Your master resume is not overwritten silently.</p></article>
+      <article><h3>Honest gaps</h3><p>If the job asks for experience your resume does not support, HireMe should say so and help you bridge it truthfully.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="block white" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head">
+      
+      <h2 class="sec" id="faq-title">Before you join the waitlist</h2>
+    </div>
+    <details><summary>Is HireMe live now?</summary><p>The waitlist is open while the full product is being prepared. Joining the waitlist gives you launch access before public opening.</p></details>
+    <details><summary>Will I need to paste every job description?</summary><p>No. For jobs on HireMe, the job description and your stored resume are already connected. Paste or upload remains a fallback for external jobs.</p></details>
+    <details><summary>Does tailoring change my master resume?</summary><p>No. Each job gets its own tailored copy for your approval. Your master resume changes only if you choose to update it.</p></details>
+    <details><summary>What will HireMe cost?</summary><p>Basic job search is planned as free. Premium tailoring, Interview Sprint, Pro, and live-session pricing will be announced before launch. No card is required for the waitlist.</p></details>
+    <details><summary>Can employers post jobs?</summary><p>Employer posting is part of the HireMe direction, with posting positioned as free. Email <a href="mailto:team@hiremetoday.ca">team@hiremetoday.ca</a> to register interest while launch details are finalized.</p></details>
+    <details><summary>What happens to my email?</summary><p>It is used for HireMe launch updates. No spam and no selling your address. To be removed, email <a href="mailto:team@hiremetoday.ca">team@hiremetoday.ca</a>.</p></details>
+  </div>
+</section>
+
+<section class="cta-band dark" id="waitlist" aria-labelledby="waitlist-title">
+  <div class="wrap cta-grid">
+    <div>
+      <h2 id="waitlist-title">Your next application should carry you into the interview.</h2>
+      <p class="lede2">Join the waitlist for launch access to HireMe job search, resume tailoring, and Interview Copilot preparation.</p>
+    </div>
+    <div class="waitlist">
+      <form id="waitlist-form" novalidate>
+        <label for="waitlist-email">Email address</label>
+        <div class="row">
+          <input id="waitlist-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="waitlist-note waitlist-error">
+          <button class="btn" id="waitlist-button" type="submit"><span id="waitlist-button-text">Join the waitlist</span></button>
+        </div>
+        <p class="form-error" id="waitlist-error" role="alert"></p>
+        <p class="form-note" id="waitlist-note">Free to join. Your email is used for HireMe launch updates. To be removed, email <a href="mailto:team@hiremetoday.ca">team@hiremetoday.ca</a>.</p>
+      </form>
+      <div class="form-success" id="waitlist-success" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
-  <div class="wrap footer-inner">
-    <div class="footer-brand">
-      <svg viewBox="0 0 512 512" width="28" height="28" role="img" aria-label="HireMe logo"><rect x="56" y="56" width="400" height="400" rx="112" fill="#0A0A0A"/><g fill="#FFFFFF"><rect x="172" y="168" width="44" height="176"/><rect x="296" y="128" width="44" height="216"/><rect x="172" y="234" width="168" height="40"/><path d="M296 128 L340 128 L318 82 Z"/></g></svg>
-      <span class="name">HireMe</span>
-      <span>© 2026 HireMe. All rights reserved.</span>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="HireMe home">
+          <svg viewBox="0 0 512 512" width="36" height="36" role="img" aria-label="HireMe logo"><rect x="56" y="56" width="400" height="400" rx="112" fill="#0A0A0A"/><g fill="#FFFFFF"><rect x="172" y="168" width="44" height="176"/><rect x="296" y="128" width="44" height="216"/><rect x="172" y="234" width="168" height="40"/><path d="M296 128 L340 128 L318 82 Z"/></g></svg>
+          <span>HireMe<small>Get hired today</small></span>
+        </a>
+        <p style="color:var(--muted);max-width:420px">Job search, resume tailoring, applications, and interview preparation in one journey.</p>
+      </div>
+      <nav aria-label="Product links"><h3>Product</h3><ul><li><a href="#how">How it works</a></li><li><a href="#tailoring">Resume tailoring</a></li><li><a href="#copilot">Interview Copilot</a></li><li><a href="#plans">Plans</a></li></ul></nav>
+      <nav aria-label="Company links"><h3>HireMe</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="#waitlist">Join the waitlist</a></li><li><a href="mailto:team@hiremetoday.ca">team@hiremetoday.ca</a></li></ul></nav>
     </div>
-    <a class="mail" href="mailto:team@hiremetoday.ca">team@hiremetoday.ca</a>
+    <div class="footer-bottom"><span>© 2026 HireMe. All rights reserved.</span><span>Example roles and prompts are illustrative.</span></div>
   </div>
 </footer>
 
 <script>
-(function () {
-  var form = document.getElementById('waitlist-form');
-  var input = document.getElementById('waitlist-email');
-  var button = document.getElementById('waitlist-button');
-  var buttonText = document.getElementById('waitlist-button-text');
-  var error = document.getElementById('waitlist-error');
-  var success = document.getElementById('waitlist-success');
-  var successText = document.getElementById('waitlist-success-text');
-
-  function showError(message) {
-    error.textContent = message;
-    error.style.display = 'block';
+(function(){
+  "use strict";
+  var stages=[
+    {title:"Job found",body:"The role is saved to your application file with its full job description attached.",checks:[["Job description captured",0],["Location and work type recorded",0],["No copy-and-paste needed",0]],state:"STAGE 1 OF 5 · JOB SAVED"},
+    {title:"Fit checked",body:"Your stored resume is compared with the job before you spend time applying.",checks:[["Project coordination: strong match",0],["Stakeholder reporting: strong match",0],["Budget ownership: gap to bridge",1]],state:"STAGE 2 OF 5 · FIT REVIEWED"},
+    {title:"Resume tailored",body:"A job-specific copy is prepared from your existing resume for your approval.",checks:[["Relevant experience moved first",0],["Job language used where supported",0],["Master resume left unchanged",0]],state:"STAGE 3 OF 5 · VERSION READY"},
+    {title:"Application recorded",body:"You apply with the approved version. HireMe keeps the exact file and job snapshot together.",checks:[["Tailored resume submitted",0],["Job description snapshot saved",0],["Application status tracked",0]],state:"STAGE 4 OF 5 · APPLIED"},
+    {title:"Interview ready",body:"Interview Copilot opens the same file, so preparation starts from what the employer actually received.",checks:[["Likely questions prepared",0],["Gap bridge answers ready",0],["Live prompts available in premium",0]],state:"STAGE 5 OF 5 · INTERVIEW READY"}
+  ];
+  var panel=document.getElementById("file-panel");
+  var state=document.getElementById("file-state");
+  var tabs=Array.prototype.slice.call(document.querySelectorAll("[data-stage]"));
+  function renderStage(index){
+    var s=stages[index];
+    panel.innerHTML="";
+    var h=document.createElement("h3"); h.textContent=s.title; panel.appendChild(h);
+    var p=document.createElement("p"); p.textContent=s.body; panel.appendChild(p);
+    var ul=document.createElement("ul"); ul.className="checks";
+    s.checks.forEach(function(item){
+      var li=document.createElement("li");
+      var mark=document.createElement("span"); mark.className="mark"+(item[1]?" gap":""); mark.textContent=item[1]?"!":"✓"; mark.setAttribute("aria-hidden","true");
+      var text=document.createElement("span"); text.textContent=item[0];
+      li.appendChild(mark); li.appendChild(text); ul.appendChild(li);
+    });
+    panel.appendChild(ul);
+    state.textContent=s.state;
+    tabs.forEach(function(tab,i){tab.setAttribute("aria-selected",i===index?"true":"false");tab.tabIndex=i===index?0:-1;});
   }
-  function clearError() {
-    error.textContent = '';
-    error.style.display = 'none';
-  }
-  input.addEventListener('input', clearError);
+  tabs.forEach(function(tab,index){
+    tab.addEventListener("click",function(){renderStage(index);});
+    tab.addEventListener("keydown",function(event){
+      var next=null;
+      if(event.key==="ArrowRight")next=(index+1)%tabs.length;
+      if(event.key==="ArrowLeft")next=(index-1+tabs.length)%tabs.length;
+      if(event.key==="Home")next=0;
+      if(event.key==="End")next=tabs.length-1;
+      if(next!==null){event.preventDefault();renderStage(next);tabs[next].focus();}
+    });
+  });
+  renderStage(0);
 
-  form.addEventListener('submit', function (event) {
+  var searchForm=document.getElementById("search-form");
+  var searchRole=document.getElementById("search-role");
+  var searchPlace=document.getElementById("search-place");
+  var searchMessage=document.getElementById("search-message");
+  searchForm.addEventListener("submit",function(event){
     event.preventDefault();
-    var value = input.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
-      showError('Please enter a valid email address.');
+    var role=searchRole.value.trim();
+    var place=searchPlace.value.trim();
+    if(!role){searchMessage.textContent="Enter a job title or keyword to start your search.";searchRole.focus();return;}
+    searchMessage.textContent="Live results for “"+role+"”"+(place?" in "+place:"")+" open with launch access. Join the waitlist below.";
+    document.getElementById("waitlist").scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  });
+
+  var form=document.getElementById("waitlist-form");
+  var input=document.getElementById("waitlist-email");
+  var button=document.getElementById("waitlist-button");
+  var buttonText=document.getElementById("waitlist-button-text");
+  var error=document.getElementById("waitlist-error");
+  var success=document.getElementById("waitlist-success");
+  var liveHosts=["hiremetoday.ca","www.hiremetoday.ca"];
+  var isLive=liveHosts.indexOf(window.location.hostname)!==-1;
+  function showError(message){error.textContent=message;error.style.display="block";input.setAttribute("aria-invalid","true");}
+  function clearError(){error.textContent="";error.style.display="none";input.removeAttribute("aria-invalid");}
+  input.addEventListener("input",clearError);
+  form.addEventListener("submit",function(event){
+    event.preventDefault();
+    var value=input.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){showError("Please enter a valid email address.");input.focus();return;}
+    clearError();
+    if(!isLive){
+      success.textContent="Preview only: the form works, but no email was sent or saved from this preview file.";
+      success.style.display="block";
       return;
     }
-    clearError();
-    button.disabled = true;
-    buttonText.textContent = 'Joining…';
-    fetch('https://api-v2.appdeploy.ai/app/hireme-sm1xwk/api/waitlist', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email: value })
-    }).then(function (response) {
-      if (!response.ok) throw new Error('Request failed');
+    button.disabled=true;buttonText.textContent="Joining…";
+    fetch("https://api-v2.appdeploy.ai/app/hireme-sm1xwk/api/waitlist",{
+      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:value})
+    }).then(function(response){
+      if(!response.ok)throw new Error("Request failed");
       return response.json();
-    }).then(function (data) {
-      successText.textContent = (data && data.alreadyJoined)
-        ? 'You are already on the list. We will email you at launch.'
-        : 'You are on the list. Watch your inbox for launch day.';
-      form.style.display = 'none';
-      success.style.display = 'flex';
-    }).catch(function () {
-      button.disabled = false;
-      buttonText.textContent = 'Join the waitlist';
-      showError('Something went wrong saving your spot. Please try again in a moment.');
+    }).then(function(data){
+      success.textContent=(data&&data.alreadyJoined)?"You are already on the list. We will email you at launch.":"You are on the list. We will email you when HireMe opens.";
+      form.style.display="none";success.style.display="block";
+    }).catch(function(){
+      button.disabled=false;buttonText.textContent="Join the waitlist";
+      showError("Something went wrong saving your spot. Please try again in a moment.");
     });
   });
 })();
