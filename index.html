@@ -8,6 +8,8 @@
 <meta name="page-type" content="software">
 <meta name="site-kind" content="software">
 <meta name="theme-color" content="#123524">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api-v2.appdeploy.ai; form-action 'self'; base-uri 'self'">
 <link rel="canonical" href="https://hiremetoday.ca/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="HireMe">
@@ -382,7 +384,7 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
     <details><summary>Does tailoring change my master resume?</summary><p>No. Each job gets its own tailored copy for your approval. Your master resume changes only if you choose to update it.</p></details>
     <details><summary>What will HireMe cost?</summary><p>Basic job search is planned as free. Premium tailoring, Interview Sprint, Pro, and live-session pricing will be announced before launch. No card is required for the waitlist.</p></details>
     <details><summary>Can employers post jobs?</summary><p>Employer posting is part of the HireMe direction, with posting positioned as free. Email <a href="mailto:team@hiremetoday.ca">team@hiremetoday.ca</a> to register interest while launch details are finalized.</p></details>
-    <details><summary>What happens to my email?</summary><p>It is used for HireMe launch updates. No spam and no selling your address. To be removed, email <a href="mailto:team@hiremetoday.ca">team@hiremetoday.ca</a>.</p></details>
+    <details><summary>What happens to my email?</summary><p>It is used for HireMe launch updates. No spam and no selling your address. It is stored with our waitlist provider, AppDeploy, and a copy is emailed to the HireMe team. To be removed, email <a href="mailto:team@hiremetoday.ca">team@hiremetoday.ca</a> from the address you joined with.</p></details>
   </div>
 </section>
 
@@ -397,10 +399,11 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
         <label for="waitlist-email">Email address</label>
         <div class="row">
           <input id="waitlist-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="waitlist-note waitlist-error">
+          <span aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Company<input id="waitlist-company" name="company" type="text" tabindex="-1" autocomplete="off"></label></span>
           <button class="btn" id="waitlist-button" type="submit"><span id="waitlist-button-text">Join the waitlist</span></button>
         </div>
         <p class="form-error" id="waitlist-error" role="alert"></p>
-        <p class="form-note" id="waitlist-note">Free to join. Your email is used for HireMe launch updates. To be removed, email <a href="mailto:team@hiremetoday.ca">team@hiremetoday.ca</a>.</p>
+        <p class="form-note" id="waitlist-note">Free to join. By joining, you agree to receive HireMe launch updates by email. Your address is stored with our waitlist provider, AppDeploy, and a copy is emailed to the HireMe team. To be removed, email <a href="mailto:team@hiremetoday.ca">team@hiremetoday.ca</a> from the address you joined with.</p>
       </form>
       <div class="form-success" id="waitlist-success" role="status" aria-live="polite"></div>
     </div>
@@ -486,6 +489,8 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
   var buttonText=document.getElementById("waitlist-button-text");
   var error=document.getElementById("waitlist-error");
   var success=document.getElementById("waitlist-success");
+  var company=document.getElementById("waitlist-company");
+  var formStartedAt=Date.now();
   var liveHosts=["hiremetoday.ca","www.hiremetoday.ca"];
   var isLive=liveHosts.indexOf(window.location.hostname)!==-1;
   function showError(message){error.textContent=message;error.style.display="block";input.setAttribute("aria-invalid","true");}
@@ -503,12 +508,12 @@ footer a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:
     }
     button.disabled=true;buttonText.textContent="Joining…";
     fetch("https://api-v2.appdeploy.ai/app/hireme-sm1xwk/api/waitlist",{
-      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:value})
+      method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:value,company:company?company.value:"",formStartedAt:formStartedAt,source:"homepage"})
     }).then(function(response){
       if(!response.ok)throw new Error("Request failed");
       return response.json();
     }).then(function(data){
-      success.textContent=(data&&data.alreadyJoined)?"You are already on the list. We will email you at launch.":"You are on the list. We will email you when HireMe opens.";
+      success.textContent="Thanks. If that address can be added, it is on the list and we will email it when HireMe opens.";
       form.style.display="none";success.style.display="block";
     }).catch(function(){
       button.disabled=false;buttonText.textContent="Join the waitlist";
